@@ -1,7 +1,7 @@
 """Animated 1080x1920 news Reel with original music.
-FIXED FORMAT (the user approved it on 1 Jan 2027 and asked to keep it for every Reel): header with logo and date, moving illustration,
-red tag, big headline, bullets entering one by one, yellow ticker, and the 3 s end card with logo and "ફોલો કરો". Do not change the layout,
-colours, fonts, animation or end card, and always post the full Reel with its end card. Only the news text, illustrations, number of items and music track change.
+FIXED END CARD (user's rule, 1 Jan 2027): every Reel, whatever its theme, ends with the same 3 s animated card: logo popping in,
+"રોજના તાજા સમાચાર માટે", the red "ફોલો કરો" button and the handle. Never change, shorten or drop it. The user likes this Reel format;
+the theme before the end card may vary: "theme" is "navy", "maroon", "teal" or "charcoal", chosen automatically when left out (sober is always navy).
 Usage: python3 make_reel.py post.json OUT.mp4   (same JSON as make_post.py; optional "mood":"sober" for deaths or disasters,
 and "music": "news", "desi", "modern" or "breaking"; get the day's track with make_music.pick("YYYY-MM-DD","morning"|"evening"))
 1 to 4 slides. 11 s for one item, 9 s per item for several, plus a 3 s end card. Also writes OUT-cover.jpg and OUT-check.jpg (look at both)."""
@@ -10,6 +10,9 @@ from playwright.sync_api import sync_playwright
 K=pathlib.Path(__file__).resolve().parent;sys.path.insert(0,str(K));import make_music
 d=json.load(open(sys.argv[1],encoding='utf-8'));O=pathlib.Path(sys.argv[2]).resolve();S=d['slides'][:4];sober=d.get('mood')=='sober'
 MUSIC='sober' if sober else d.get('music') or 'news'
+TH={'navy':('#0B1B3A','#D9111F','#fff','#FFC629','#0B1B3A'),'maroon':('#4A0A16','#FFC629','#0B1B3A','#D9111F','#fff'),
+    'teal':('#063B40','#D9111F','#fff','#FFC629','#0B1B3A'),'charcoal':('#1B1D24','#D9111F','#fff','#FFC629','#0B1B3A')}
+THEME='navy' if sober else d.get('theme') or ('maroon' if MUSIC=='breaking' else ['navy','teal','charcoal'][sum(map(ord,d['date']+S[0]['headline']))%3])
 D=11 if len(S)==1 else 9;E=D*len(S);T=E+3;FPS=30
 css=''.join(f"@font-face{{font-family:A;font-weight:{w};src:url(file://{K}/fonts/anek-gujarati-{s}-{w}-normal.woff2);unicode-range:{r}}}" for s,r in(('gujarati','U+0A80-0AFF,U+200C-200D,U+25CC'),('latin','U+0000-00FF,U+2000-200B,U+2010-206F,U+20B9')) for w in(500,600,800))
 css+='''*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;background:#0B1B3A;font-family:A;color:#0B1B3A;overflow:hidden;position:relative}
@@ -23,6 +26,8 @@ css+='''*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;backgro
 .tk{position:absolute;left:0;top:1490px;width:1080px;height:78px;background:#FFC629;overflow:hidden;z-index:4}.tk p{position:absolute;white-space:nowrap;font:800 38px/1 A;top:23px}.bar{position:absolute;left:0;top:1484px;height:6px;background:#D9111F;z-index:5}
 .w{position:absolute;inset:-10px;z-index:8;transform:translateX(-110%)}
 #end{position:absolute;inset:0;background:#0B1B3A;z-index:7;color:#fff;text-align:center}#end img{width:460px;height:460px;border-radius:50%;border:10px solid #fff;margin-top:430px}#end h2{font:800 76px/1.2 A;margin-top:56px}#end p{display:inline-block;background:#D9111F;font:800 52px/1 A;padding:30px 44px 21px;margin-top:34px}#end em{display:block;font:600 38px/1 A;font-style:normal;color:#C4CDDE;margin-top:40px}'''
+bg,tg,tgt,tk,tkt=TH[THEME]
+css+=f'body{{background:{bg}}}.tag{{background:{tg};color:{tgt}}}.tk{{background:{tk};color:{tkt}}}'
 plain=lambda h:__import__('re').sub('<[^>]+>','',h)
 sl=''.join(f'''<div class=s id=s{i}><div class=art><svg width=1080 height=560 viewBox="0 0 1080 560">{s['art']}</svg></div><div class=card></div><div class=tag>{s.get('tag','તાજા સમાચાર')}</div>{f'<div class=n>{i+1}/{len(S)}</div>' if len(S)>1 else ''}
 <div class=m><h1>{s['headline']}</h1><ul>{''.join(f'<li>{x}</li>' for x in s.get('bullets',[]))}</ul></div><div class=src>{('સ્ત્રોત: '+s['source']+' | ') if s.get('source') else ''}ચિત્ર: પ્રતીકાત્મક</div></div>''' for i,s in enumerate(S))
@@ -55,4 +60,4 @@ with tempfile.TemporaryDirectory() as tmp:
             ff.stdin.write(j)
         ff.stdin.close();assert ff.wait()==0
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',str(O),'-vf',f'fps=12/{T},scale=360:-1,tile=6x2','-frames:v','1',str(O.with_name(O.stem+'-check.jpg'))],check=True)
-print('OK',O,T,'seconds, music:',MUSIC)
+print('OK',O,T,'seconds, music:',MUSIC,'theme:',THEME)
