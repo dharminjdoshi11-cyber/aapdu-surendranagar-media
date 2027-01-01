@@ -1,4 +1,7 @@
 """Animated 1080x1920 news Reel with original music.
+FIXED FORMAT (the user approved it on 1 Jan 2027 and asked to keep it for every Reel): header with logo and date, moving illustration,
+red tag, big headline, bullets entering one by one, yellow ticker, and the 3 s end card with logo and "ફોલો કરો". Do not change the layout,
+colours, fonts, animation or end card, and always post the full Reel with its end card. Only the news text, illustrations, number of items and music track change.
 Usage: python3 make_reel.py post.json OUT.mp4   (same JSON as make_post.py; optional "mood":"sober" for deaths or disasters,
 and "music": "news", "desi", "modern" or "breaking"; get the day's track with make_music.pick("YYYY-MM-DD","morning"|"evening"))
 1 to 4 slides. 11 s for one item, 9 s per item for several, plus a 3 s end card. Also writes OUT-cover.jpg and OUT-check.jpg (look at both)."""
