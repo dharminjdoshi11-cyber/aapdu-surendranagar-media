@@ -44,5 +44,22 @@
    "Sandesh headline of 2 Jan, seen as a link on https://sandesh.com/gujarat/maru-saher-maru-gaam/news/aravalli/gisfs-employees-rsquo--demands--memorandum-submitted-to-aravalli-collector"
   ],
   "music": "desi"
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "extra",
+  "topics": [
+   "Thangadh double murder convict who jumped furlough/parole recaptured by Muli police",
+   "Chotila highway: parked car lost control on starting and hit a shop, no injuries"
+  ],
+  "sources": [
+   "https://tv9gujarati.com/videos/gujarat-videos/surendranagar-double-murder-case-accused-dinesh-kordiya-caught-after-attacking-three-police-personnel-during-arrest-watch-video-1575806.html",
+   "https://www.vtvgujarati.com/news-details/surendranagar-muli-police-attacked-double-murder-parole-jump-accused",
+   "https://sandesh.com/gujarat/maru-saher-maru-gaam/news/chotila/surendranagar--out-of-control-car-crashes-into-shop-on-chotila-highway",
+   "https://english.gujaratsamachar.com/video/rajkot/car-crashes-into-shop-near-chotila-78724002713"
+  ],
+  "music": "sober",
+  "status": "sending",
+  "note": "Extra post the user asked for on 2 Jan 18:59; not a replacement for 3 Jan morning. User also wants accident and crime news covered regularly"
  }
 ]
