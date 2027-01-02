@@ -12,7 +12,21 @@
  {
   "date": "2027-01-02",
   "slot": "morning",
-  "status": "claimed",
-  "note": "Being made in the user chat because the 7:41 scheduled run had saved nothing. Any other run: do NOT post this slot."
+  "topics": [
+   "PGVCL electricity theft checks: 9+ villages, 87 irregular connections, 53 langariya thefts, Rs 38.62 lakh fine",
+   "Police mega drive before 31 Dec: 734 places, Rs 72.94 lakh fine",
+   "IMD: minimum temperature may rise 2-4 C, mainly dry"
+  ],
+  "sources": [
+   "https://www.gujaratfirst.com/videos/surendranagar-pgvcl-electricity-theft-checking-fine/364960",
+   "http://www.akilanews.com/saurashtra-news-detail/pgvcl-launched-a-crackdown-surendranagar-district-checking",
+   "https://sandesh.com/gujarat/maru-saher-maru-gaam/news/surendranagar/surendranagar-police-mega-drive--734-premises-checked---72-94-lakh-fine",
+   "https://www.akilanews.com/saurashtra-news-detail/surendranagar-polices-mega-drive-checking-at-734-places",
+   "https://www.vtvgujarati.com/news-details/north-india-weather-update-dense-fog-gujarat-temperature-rise",
+   "https://trishulnews.com/gujarat-weather-forecast-january-2027-ambalal-patel-cold-wave-rain/"
+  ],
+  "music": "news",
+  "status": "sending",
+  "note": "Made in the user chat; the scheduled run must not post this slot"
  }
 ]
