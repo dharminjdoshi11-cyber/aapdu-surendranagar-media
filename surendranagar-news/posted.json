@@ -32,6 +32,17 @@
  {
   "date": "2027-01-02",
   "slot": "evening",
-  "status": "claimed"
+  "status": "sending",
+  "topics": [
+   "Sayla APMC cotton auction closed 1-4 Jan, e-invoice protest",
+   "Gujarat land re-survey application deadline extended to 31 Dec 2027"
+  ],
+  "sources": [
+   "https://sandesh.com/gujarat/maru-saher-maru-gaam/news/surendranagar/sayla-apmc-cotton-auction-closed-for-4-days-e-invoice-protest",
+   "https://www.gstv.in/news/gujarat/surendranagar/cotton-auction-closed-for-four-days-against-e-invoice-rule-in-saila-yards-to-protest-decision-to-make-e-invoice-mandatory-for-traders-with-turnover-above-rs-5-crore",
+   "https://vtvgujarati.com/news-details/gujarat-land-resurvey-deadline-extended-2027",
+   "Sandesh headline of 2 Jan, seen as a link on https://sandesh.com/gujarat/maru-saher-maru-gaam/news/aravalli/gisfs-employees-rsquo--demands--memorandum-submitted-to-aravalli-collector"
+  ],
+  "music": "desi"
  }
 ]
