@@ -28,5 +28,10 @@
   "music": "news",
   "status": "sent",
   "note": "Made in the user chat; the scheduled run must not post this slot"
+ },
+ {
+  "date": "2027-01-02",
+  "slot": "evening",
+  "status": "claimed"
  }
 ]
